@@ -22,6 +22,7 @@ def main() -> int:
     thumb_url = f"https://github.com/{args.repo}/releases/download/{args.tag}/thumbnail.png"
     video_size = (run_dir / "final_video.mp4").stat().st_size
 
+    ET.register_namespace("media", "http://search.yahoo.com/mrss/")
     feed_path = BASE_DIR / "feed.xml"
     if feed_path.exists():
         tree = ET.parse(feed_path)
