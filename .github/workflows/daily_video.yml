@@ -12,7 +12,7 @@ permissions:
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -40,7 +40,7 @@ jobs:
         run: |
           TODAY=$(TZ='Asia/Kolkata' date +%Y-%m-%d)
           echo "TODAY=$TODAY" >> $GITHUB_ENV
-          python autopilot_cloud.py --run-dir "runs/$TODAY"
+          python -u autopilot_cloud.py --run-dir "runs/$TODAY"
 
       - name: Publish MP4 and Thumbnail to GitHub Release
         env:
