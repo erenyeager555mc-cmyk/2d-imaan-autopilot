@@ -1,8 +1,25 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0">
   <channel>
     <title>2D Imaan Daily Videos</title>
     <link>https://www.youtube.com/@2dimaan</link>
     <description>Automated daily 16:9 Hindi 2D Islamic explainer videos</description>
+    <item>
+      <title>समंदर में इब्लीस का गुप्त तख्त! Shaytan's Ocean Throne | Sahih Muslim 2813</title>
+      <description>क्या आप जानते हैं कि शैतान यानी इब्लीस अपनी सल्तनत कहाँ से चलाता है? हदीस और कुरआन की रौशनी में जानिए समंदर के सीने पर बने इब्लीस के उस खुफिया वॉर रूम की सच्चाई, जहाँ इंसानियत को तबाह करने की साज़िशें रची जाती हैं।
+
+References:
+- Sahih Muslim (2813)
+- Surah Al-Kahf (18:50)
+- Surah Al-Israa (17:64)
+- Surah Al-A'raaf (7:27)
+
+#2DImaan #IslamicAnimation #ShaytanSecrets</description>
+      <link>https://github.com/erenyeager555mc-cmyk/2d-imaan-autopilot/releases/download/video-2026-12-05-6/thumbnail.png</link>
+      <guid isPermaLink="false">video-2026-12-05-6</guid>
+      <pubDate>Sat, 05 Dec 2026 11:44:05 +0000</pubDate>
+      <enclosure url="https://github.com/erenyeager555mc-cmyk/2d-imaan-autopilot/releases/download/video-2026-12-05-6/final_video.mp4" length="17996556" type="video/mp4" />
+      <media:thumbnail url="https://github.com/erenyeager555mc-cmyk/2d-imaan-autopilot/releases/download/video-2026-12-05-6/thumbnail.png" />
+    </item>
   </channel>
 </rss>
