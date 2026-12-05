@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+bin/
+runs/
+*.wav
+*.mp4
+*.png
+tunnel_url.txt
+.env
+client_secrets.json
+token.json
