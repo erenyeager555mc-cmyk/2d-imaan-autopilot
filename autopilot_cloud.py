@@ -31,13 +31,15 @@ def extract_html(text: str) -> str:
 
 
 def call_gemini(client: genai.Client, prompt: str) -> str:
-    for model in ("gemini-4-neon", "gemini-4-hydrogen"):
+    for model in ("gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-4-hydrogen", "gemma-4-31b-it"):
         try:
-            res = client.interactions.create(model=model, input=prompt)
-            if res.output_text:
-                return res.output_text
+            print(f"[Gemini] Calling {model}...", flush=True)
+            res = client.models.generate_content(model=model, contents=prompt)
+            if res.text:
+                print(f"[Gemini] {model} succeeded ({len(res.text)} chars)", flush=True)
+                return res.text
         except Exception as exc:
-            print(f"Model {model} failed ({exc}), trying fallback...", file=sys.stderr)
+            print(f"Model {model} failed ({str(exc).splitlines()[0][:180]}), trying fallback...", file=sys.stderr, flush=True)
     raise RuntimeError("All Gemini models failed")
 
 
@@ -57,8 +59,9 @@ def main() -> int:
     how_to = (BASE_DIR / "HOW_TO_MAKE_VIDEO.md").read_text(encoding="utf-8")
     template = (BASE_DIR / "prompt_template.md").read_text(encoding="utf-8")
 
-    client = genai.Client()
+    client = genai.Client(http_options={"timeout": 180000})
 
+    print("[STAGE 1/4] Generating Hindi documentary plan...", flush=True)
     plan_prompt = f"""You are producing today's video for the YouTube channel "2D Imaan" (Hindi Islamic documentary animation, @TheVisualDeen style).
 
 ALREADY PUBLISHED TOPICS (DO NOT REPEAT):
@@ -67,7 +70,7 @@ ALREADY PUBLISHED TOPICS (DO NOT REPEAT):
 PRODUCTION RULES SUMMARY:
 {how_to}
 
-Create a fresh, viral, engaging 16:9 Hindi documentary topic (2.5 to 4 minutes long, ~350-480 words of spoken narration).
+Create a fresh, viral, engaging 16:9 Hindi documentary topic (2 to 3 minutes long, ~260-340 words of spoken narration).
 Never depict Prophets or Companions (use respectful golden light/POV in visuals).
 Return ONLY valid JSON inside ```json ... ``` with these exact keys:
 - "topic": short English/Hindi topic label for history tracking
@@ -88,7 +91,10 @@ Return ONLY valid JSON inside ```json ... ``` with these exact keys:
     (run_dir / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
 
     py = sys.executable
-    subprocess.run([py, str(BASE_DIR / "run_daily.py"), "--run-dir", str(run_dir), "--tts-only"], check=True)
+    print("[STAGE 2/4] Generating Hindi TTS audio...", flush=True)
+    subprocess.run([py, "-u", str(BASE_DIR / "run_daily.py"), "--run-dir", str(run_dir), "--tts-only"], check=True)
+
+    print("[STAGE 3/4] Generating 16:9 2D cartoon HTML...", flush=True)
 
     html_prompt = f"""Follow this prompt template strictly to build ONE self-contained 1920x1080 (16:9) HTML file:
 
@@ -122,7 +128,8 @@ EXTRA STRICT REMINDERS:
         if attempt == 1:
             raise RuntimeError(f"HTML validation failed after retry:\n{last_err}")
 
-    subprocess.run([py, str(BASE_DIR / "run_daily.py"), "--run-dir", str(run_dir), "--skip-tts"], check=True)
+    print("[STAGE 4/4] Rendering 1920x1080 MP4 and High-CTR thumbnail...", flush=True)
+    subprocess.run([py, "-u", str(BASE_DIR / "run_daily.py"), "--run-dir", str(run_dir), "--skip-tts"], check=True)
     return 0
 
 
