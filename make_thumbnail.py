@@ -46,7 +46,7 @@ def load_hindi_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 
 def try_gemini_art(prompt: str) -> Image.Image | None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or not prompt.strip():
+    if not api_key or not prompt.strip() or os.environ.get("USE_GEMINI_IMAGE", "").strip() != "1":
         return None
     try:
         from google import genai
