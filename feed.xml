@@ -1,8 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0">
   <channel>
     <title>2D Imaan Daily Videos</title>
     <link>https://www.youtube.com/@2dimaan</link>
     <description>Automated daily 16:9 Hindi 2D Islamic explainer videos</description>
+    <item>
+      <title>जब सूर-ए-इसराफील फूंका जाएगा? 😱 What Happens When Trumpet Blows | 2D Imaan</title>
+      <description>जानिए जब पहला सूर फूंका जाएगा तो इस कायनात में क्या खौफनाक मंज़र होगा? कैसे ज़मीन, पहाड़ और आसमान तबाही के मुहाने पर खड़े होंगे। जानिए हदीस और कुरआन की रोशनी में कायनात के आखिरी दिन की पूरी हकीकत।
+
+#2DImaan #IslamicReminder #SurEIsrafil #Qayamat #HindiIslamicVideos #IslamicDocumentary #Barzakh</description>
+      <link>https://github.com/erenyeager555mc-cmyk/2d-imaan-autopilot/releases/download/video-2026-12-05/thumbnail.png</link>
+      <guid isPermaLink="false">video-2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 06:43:31 +0000</pubDate>
+      <enclosure url="https://github.com/erenyeager555mc-cmyk/2d-imaan-autopilot/releases/download/video-2026-12-05/final_video.mp4" length="30902424" type="video/mp4" />
+      <media:thumbnail url="https://github.com/erenyeager555mc-cmyk/2d-imaan-autopilot/releases/download/video-2026-12-05/thumbnail.png" />
+    </item>
   </channel>
 </rss>
