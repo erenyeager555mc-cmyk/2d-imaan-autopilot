@@ -70,20 +70,26 @@ ALREADY PUBLISHED TOPICS (DO NOT REPEAT):
 PRODUCTION RULES SUMMARY:
 {how_to}
 
-Create a fresh, viral, engaging 16:9 Hindi documentary topic (2 to 3 minutes long, ~260-340 words of spoken narration).
+Create a fresh, viral OUTLIER 16:9 Hindi documentary topic (2 to 3 minutes long, ~260-340 words of spoken narration).
+Pick ONLY proven high-CTR outlier angles (not random generic reminders):
+- Eschatology & End-Times mysteries (e.g. Sur-e-Israfil, Yajuj Majuj, Imam Mahdi signs, Euphrates drying)
+- Unseen Realm & Psychological Traps (e.g. "99% Fall Into This Trap of Shaytan", Waswas vs OCD, Jinn protection)
+- Dramatic Downfalls of Past Nations & Timeline Deep-Dives (e.g. Firaun, Namrud, Qarun, Aad, Samood, Final Hours)
+- Levels of Iman / Curiosity-Gap Self-Audits (e.g. "99% Stuck at Level 2")
+Start with a razor-sharp 3-to-5 second curiosity-gap HOOK in the very first sentence.
 Never depict Prophets or Companions (use respectful golden light/POV in visuals).
 Return ONLY valid JSON inside ```json ... ``` with these exact keys:
 - "topic": short English/Hindi topic label for history tracking
 - "title": high-CTR YouTube Title in Hindi/Hinglish (under 85 chars)
-- "description": compelling Hindi/Hinglish YouTube description with #2DImaan #IslamicReminder #HindiIslamicVideos hashtags
-- "tags": array of 8-12 relevant tags
-- "thumbnail_headline": short 3-5 word high-CTR curiosity hook in Devanagari Hindi (e.g. "कब्र की पहली रात?")
-- "thumb_badge": short 1-3 word red badge in Devanagari Hindi (e.g. "सच्ची घटना" or "5 निशानियाँ")
-- "thumb_time": float seconds for dramatic main frame (around 15-40)
-- "thumb_time2": float seconds for contrasting second frame (around 70-120)
+- "description": compelling Hindi/Hinglish YouTube description ending with ONLY 2 to 3 focused hashtags (e.g. #2DImaan #IslamicReminder #ShaytanTraps)
+- "tags": array of 8-12 relevant YouTube search tags
+- "thumbnail_headline": short 2-4 word high-CTR curiosity hook in Devanagari Hindi (e.g. "99% फंस जाते हैं!")
+- "thumb_badge": short 1-3 word red badge in Devanagari Hindi (e.g. "खतरनाक जाल #3")
+- "thumb_time": float seconds for dramatic main frame (around 3-25)
+- "thumb_time2": float seconds for contrasting second frame (around 45-100)
 - "one_line": one-sentence visual story & mood summary across all documentary parts
-- "tts_text": complete narration script in clean Devanagari Hindi (for natural Hindi TTS pronunciation)
-- "words": exact matching narration script word-for-word (Devanagari Hindi or Hinglish matching tts_text word count & punctuation cleanly)
+- "tts_text": complete narration script in clean Devanagari Hindi with <short pause> cues for dramatic documentary delivery
+- "words": exact matching narration script word-for-word in Devanagari Hindi (strip <short pause> tags) matching tts_text word count & punctuation cleanly
 """
     plan_text = call_gemini(client, plan_prompt)
     plan = extract_json(plan_text)
