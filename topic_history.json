@@ -1,0 +1,19 @@
+{
+  "channel_name": "2D Imaan",
+  "channel_id": "UCkXUoYqiDa3LUmYSeq_l52A",
+  "zapier_connection_id": "02a7e730-a212-804b-bddc-1af9d76353a0",
+  "format": "9:16_long_form",
+  "resolution": "1080x1920",
+  "visibility": "public",
+  "published_videos": [
+    {
+      "date": "2026-12-05",
+      "topic": "What Happens on Your First Night Inside the Grave? (Islamic Timeline)",
+      "title": "What Happens on Your First Night Inside the Grave? (2D Islamic Explainer)",
+      "video_id": "K3TpNjcIcZ4",
+      "url": "https://www.youtube.com/watch?v=K3TpNjcIcZ4",
+      "duration_seconds": 180.24,
+      "privacy_status": "public"
+    }
+  ]
+}
