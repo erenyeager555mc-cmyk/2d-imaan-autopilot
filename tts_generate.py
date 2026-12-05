@@ -96,7 +96,7 @@ def main() -> int:
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if api_key:
+    if api_key and os.environ.get("USE_GEMINI_TTS", "").strip() == "1":
         try:
             tts_gemini(text, args.out, args.gemini_voice, args.gemini_style)
             print(f"TTS_ENGINE=gemini-3.8-flash-tts OUT={args.out}")
