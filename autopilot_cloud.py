@@ -133,6 +133,7 @@ EXTRA STRICT REMINDERS:
 - Support Unicode/Devanagari & ASCII letters in DP voice timing using /[^\\p{{L}}\\p{{N}}]/gu or equivalent.
 - NEVER use Math.random(), performance.now(), Date.now(), new Date(), or http:// / https:// URLs.
 - Keep total HTML under 105,000 characters.
+- Ensure <input type="file"> change handler decodes the WAV (OfflineAudioContext or AudioContext), computes DP voice timing, updates window.DURATION to the audio length, and sets visible status text to exact string "Voice timing: measured" with ZERO uncaught JS errors.
 """
     def sanitize_html(code: str) -> str:
         import re as _re
@@ -152,18 +153,24 @@ EXTRA STRICT REMINDERS:
         return code
 
     html_path = run_dir / "video.html"
+    wav_path = run_dir / "voice.wav"
     last_err = ""
-    for attempt in range(2):
+    for attempt in range(3):
         prompt_to_send = html_prompt if attempt == 0 else f"{html_prompt}\n\nPREVIOUS VALIDATION ERRORS TO FIX:\n{last_err}"
         raw_html_resp = call_gemini(client, prompt_to_send)
         html_code = sanitize_html(extract_html(raw_html_resp))
         html_path.write_text(html_code, encoding="utf-8")
-        val = subprocess.run([py, "-u", str(BASE_DIR / "validate_html.py"), str(html_path)], capture_output=True, text=True)
+        val = subprocess.run(
+            [py, "-u", str(BASE_DIR / "validate_html.py"), str(html_path), "--wav", str(wav_path)],
+            capture_output=True,
+            text=True,
+        )
         if val.returncode == 0:
             break
-        last_err = val.stdout + "\n" + val.stderr
-        if attempt == 1:
-            raise RuntimeError(f"HTML validation failed after retry:\n{last_err}")
+        last_err = (val.stdout + "\n" + val.stderr).strip()
+        print(f"[HTML validation attempt {attempt + 1}/3 failed]\n{last_err}", flush=True)
+        if attempt == 2:
+            raise RuntimeError(f"HTML validation failed after 3 attempts:\n{last_err}")
 
     subprocess.run([py, "-u", str(BASE_DIR / "run_daily.py"), "--run-dir", str(run_dir), "--skip-tts"], check=True)
     return 0
