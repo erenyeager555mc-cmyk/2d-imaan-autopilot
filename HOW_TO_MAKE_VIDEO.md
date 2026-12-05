@@ -4,7 +4,7 @@ This guide captures the exact production workflow observed in `Example.mp4` and 
 
 ## Non-Negotiable Rules
 1. **16:9 Landscape Video (`1920x1080`)**: Never build 9:16 vertical videos. Always use `width="1920" height="1080"` (`aspect-ratio: 16 / 9`).
-2. **High-CTR `1280x720` Thumbnail**: Never use a plain flat crop. Create a dramatic high-contrast 16:9 composition (two-scene split or spotlight focal visual, deep vignette, glowing highlights, and a short 3–5 word curiosity-gap Hindi hook in large bold yellow/white/red typography).
+2. **High-CTR `1280x720` Thumbnail**: Generate a 16:9 high-CTR thumbnail directly with Gemini using the video title and the saved channel style reference images in `assets/thumb_ref_1.jpg` and `assets/thumb_ref_2.jpg` (clean 2D comic cartoon art, thick black outlines, vibrant contrast, split/comparison storytelling, bold 2–4 word hook text), falling back to dramatic frame-capture composite only if image generation is unavailable.
 3. **Hindi Everywhere**:
    - **Spoken Voice-Over:** Natural Hindi (`hi-IN-MadhurNeural` via Edge Neural TTS, or Gemini `gemini-3.8-flash-tts` Hindi narration when `GEMINI_API_KEY` is set). Pass Devanagari Hindi `tts_text` to TTS for natural Indian pronunciation.
    - **YouTube Title & Description:** Written in engaging **Hindi** (or natural Hindi/Hinglish matching the channel's existing audience style—with Hindi/Hinglish keywords and `#2DImaan` tags).
