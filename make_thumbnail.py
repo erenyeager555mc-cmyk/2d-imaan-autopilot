@@ -97,11 +97,11 @@ def main() -> int:
     base = try_gemini_art(args.art_prompt)
     if base is None:
         f1 = capture_frame(args.html, args.time)
-        # Crop slightly inward so top video captions are excluded, then boost contrast & saturation for high CTR
-        f1_crop = f1.crop((80, 150, 1840, 1080)).resize((1280, 720), Image.Resampling.LANCZOS)
+        # Crop below top caption bar (y >= 220) so no caption bleeds into the thumbnail
+        f1_crop = f1.crop((60, 220, 1860, 1080)).resize((1280, 720), Image.Resampling.LANCZOS)
         if args.time2 is not None:
             f2 = capture_frame(args.html, args.time2)
-            f2_crop = f2.crop((80, 150, 1840, 1080)).resize((1280, 720), Image.Resampling.LANCZOS)
+            f2_crop = f2.crop((60, 220, 1860, 1080)).resize((1280, 720), Image.Resampling.LANCZOS)
             base = Image.new("RGB", (1280, 720))
             base.paste(f1_crop.crop((0, 0, 640, 720)), (0, 0))
             base.paste(f2_crop.crop((640, 0, 1280, 720)), (640, 0))
@@ -129,11 +129,12 @@ def main() -> int:
     draw.rectangle([(6, 6), (1273, 713)], outline=(255, 215, 45), width=8)
 
     if args.badge.strip():
-        bfont = load_hindi_font(44)
+        bfont = load_hindi_font(42)
         bbox = draw.textbbox((0, 0), args.badge.strip(), font=bfont)
         bw, bh = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        draw.rounded_rectangle([(44, 38), (44 + bw + 44, 38 + bh + 28)], radius=14, fill=(220, 38, 38), outline=(255, 255, 255), width=4)
-        draw.text((66, 48), args.badge.strip(), font=bfont, fill=(255, 255, 255))
+        pad_x, pad_y = 24, 16
+        draw.rounded_rectangle([(44, 36), (44 + bw + pad_x * 2, 36 + bh + pad_y * 2)], radius=14, fill=(220, 38, 38), outline=(255, 255, 255), width=4)
+        draw.text((44 + pad_x - bbox[0], 36 + pad_y - bbox[1]), args.badge.strip(), font=bfont, fill=(255, 255, 255))
 
     font = load_hindi_font(86)
     lines = textwrap.wrap(args.headline.strip(), width=18)[:3]
