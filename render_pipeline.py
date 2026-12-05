@@ -100,13 +100,21 @@ def find_ffmpeg() -> str:
 
 
 def render_chapter(page, ffmpeg_exe: str, html_path: Path, wav_path: Path, out_mp4: Path, work_dir: Path, fps: int, crf: int) -> float:
+    page_errors: list[str] = []
+    page.on("pageerror", lambda err: page_errors.append(str(err)))
     page.goto(html_path.resolve().as_uri(), wait_until="load")
     file_input = page.locator('input[type="file"]').first
     file_input.set_input_files(str(wav_path.resolve()))
-    page.wait_for_function(
-        "() => document.body.innerText.includes('Voice timing: measured')",
-        timeout=25000,
-    )
+    try:
+        page.wait_for_function(
+            "() => /voice timing:\\s*measured/i.test(document.body.textContent || '')",
+            timeout=45000,
+        )
+    except Exception:
+        body_txt = (page.evaluate("() => (document.body.innerText || '').slice(0, 500)") or "").strip()
+        dur_val = page.evaluate("Number(window.DURATION) || 0")
+        print(f"DEBUG render_chapter timeout: body={body_txt!r} DURATION={dur_val} pageerrors={page_errors[:5]}", flush=True)
+        raise
     duration = float(page.evaluate("Number(window.DURATION) || 0"))
     if duration <= 0:
         raise RuntimeError(f"Invalid window.DURATION ({duration}) for {html_path}")
