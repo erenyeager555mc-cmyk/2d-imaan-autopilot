@@ -93,6 +93,8 @@ def main() -> int:
         str(BASE_DIR / "make_thumbnail.py"),
         "--html",
         str(thumb_html),
+        "--title",
+        plan["title"],
         "--time",
         str(plan.get("thumb_time", 12.0)),
         "--headline",
@@ -100,6 +102,8 @@ def main() -> int:
         "--out",
         str(thumb_png),
     ]
+    if plan.get("topic"):
+        thumb_cmd.extend(["--topic", plan["topic"]])
     if plan.get("thumb_time2") is not None:
         thumb_cmd.extend(["--time2", str(plan["thumb_time2"])])
     if plan.get("thumb_badge"):
