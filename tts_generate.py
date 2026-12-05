@@ -24,7 +24,7 @@ def find_ffmpeg() -> str:
 def tts_gemini(text: str, out_wav: Path, voice: str, style: str) -> None:
     from google import genai
 
-    client = genai.Client(http_options={"api_version": "v1beta"})
+    client = genai.Client(http_options={"api_version": "v1beta", "timeout": 60000})
     interaction = client.interactions.create(
         model="gemini-3.8-flash-tts",
         input=[{
@@ -84,7 +84,7 @@ def main() -> int:
     group.add_argument("--text-file", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--gemini-voice", default="Charon")
-    parser.add_argument("--gemini-style", default="engaging Hindi Islamic documentary narrator, clear and warm")
+    parser.add_argument("--gemini-style", default="deep, gripping, cinematic Hindi Islamic documentary storyteller, natural pauses and dramatic emphasis")
     parser.add_argument("--edge-voice", default="hi-IN-MadhurNeural")
     parser.add_argument("--edge-rate", default="-2%")
     args = parser.parse_args()
@@ -96,7 +96,7 @@ def main() -> int:
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if api_key and os.environ.get("USE_GEMINI_TTS", "").strip() == "1":
+    if api_key and os.environ.get("DISABLE_GEMINI_TTS", "").strip() != "1":
         try:
             tts_gemini(text, args.out, args.gemini_voice, args.gemini_style)
             print(f"TTS_ENGINE=gemini-3.8-flash-tts OUT={args.out}")
