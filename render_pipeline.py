@@ -152,7 +152,7 @@ def render_chapter(page, ffmpeg_exe: str, html_path: Path, wav_path: Path, out_m
         "-i", "-",
         "-i", str(mixed_wav),
         "-c:v", "libx264",
-        "-preset", "medium",
+        "-preset", "fast",
         "-crf", str(crf),
         "-pix_fmt", "yuv420p",
         "-c:a", "aac",
