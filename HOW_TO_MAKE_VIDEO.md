@@ -19,9 +19,9 @@ This guide captures the exact production workflow observed in `Example.mp4` and 
    - **Voice Timing Alignment:** Dynamic-programming alignment of punctuation-split chunks to measured `-35 dB / >= 0.25s` speech stretches (`Voice timing: measured`), supporting Unicode/Hindi & ASCII letter counts (`\p{L}\p{N}`).
    - **Strict Tech:** Canvas 2D only, deterministic `window.renderAt(t)` (no `Date`, `performance.now`, `Math.random`, or frame-to-frame state), `window.DURATION`, `window.scheduleSfx(audioCtx, dest, startTime)`.
 
-## 100% Hands-Free Daily 7:00 PM Pipeline
-1. **Topic Selection:** Read `topic_history.json` and pick a fresh, non-repeating `@TheVisualDeen`-style Islamic documentary topic (e.g., stories of past nations, Barzakh, Qiyamat signs, historical lessons).
-2. **Script & Metadata (`runs/YYYY-MM-DD/plan.json`):** Write `title`, `description`, `tags`, `thumbnail_headline` (in Hindi), `tts_text` (Devanagari Hindi for clear TTS), `words` (exact word-for-word narration text matching speech 1:1), and `one_line` summary.
+## 100% Hands-Free Daily 4:00 PM Pipeline
+1. **Outlier Topic Selection:** Never pick random topics. Read `topic_history.json` and choose only proven high-CTR outlier concepts (`@TheVisualDeen` / 2D Islamic explainer outliers: *99% Fall Into This Trap*, *End-Times Signs*, *Unseen Realm/Shaytan Traps*, *Downfall of Past Nations*, *Levels of Iman*) with a gripping 3–5s opening hook.
+2. **Script & Metadata (`runs/YYYY-MM-DD/plan.json`):** Write `title`, `description` (**2–3 focused hashtags**), `tags` (8–12 search tags), `thumbnail_headline` (in Hindi), `thumb_badge`, `tts_text` (Devanagari Hindi with `<short pause>` cues for Gemini 3.8 TTS), `words` (exact matching Devanagari Hindi narration), and `one_line` summary.
 3. **Generate Hindi Voice-Over First:** Run `tts_generate.py` to produce `voice.wav` (`hi-IN-MadhurNeural` / Gemini TTS).
 4. **Build `video.html` (`1920x1080`):** Build the single 20+ scene self-contained 16:9 HTML around `words` and `one_line` following `prompt_template.md`.
 5. **Validate, Render & Create High-CTR Thumbnail:** Run `run_daily.py --run-dir runs/YYYY-MM-DD`:
