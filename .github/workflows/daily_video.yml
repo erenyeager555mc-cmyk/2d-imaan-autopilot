@@ -39,26 +39,30 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           TODAY=$(TZ='Asia/Kolkata' date +%Y-%m-%d)
+          RUN_TAG="video-$TODAY-${{ github.run_number }}"
+          RUN_DIR="runs/$TODAY-${{ github.run_number }}"
           echo "TODAY=$TODAY" >> $GITHUB_ENV
-          python -u autopilot_cloud.py --run-dir "runs/$TODAY"
+          echo "RUN_TAG=$RUN_TAG" >> $GITHUB_ENV
+          echo "RUN_DIR=$RUN_DIR" >> $GITHUB_ENV
+          python -u autopilot_cloud.py --run-dir "$RUN_DIR"
 
       - name: Publish MP4 and Thumbnail to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TITLE=$(python -c "import json; print(json.load(open('runs/$TODAY/plan.json', encoding='utf-8'))['title'])")
-          gh release create "video-$TODAY" \
-            "runs/$TODAY/final_video.mp4" \
-            "runs/$TODAY/thumbnail.png" \
+          TITLE=$(python -c "import json; print(json.load(open('$RUN_DIR/plan.json', encoding='utf-8'))['title'])")
+          gh release create "$RUN_TAG" \
+            "$RUN_DIR/final_video.mp4" \
+            "$RUN_DIR/thumbnail.png" \
             --title "$TITLE" \
-            --notes "Automated 16:9 Hindi 2D Imaan video for $TODAY"
+            --notes "Automated 16:9 Hindi 2D Imaan video for $TODAY ($RUN_TAG)"
 
       - name: Update RSS feed & topic history
         run: |
           python update_feed.py \
-            --run-dir "runs/$TODAY" \
+            --run-dir "$RUN_DIR" \
             --repo "${{ github.repository }}" \
-            --tag "video-$TODAY"
+            --tag "$RUN_TAG"
           git config user.name "2D Imaan Autopilot"
           git config user.email "autopilot@users.noreply.github.com"
           git add feed.xml topic_history.json
