@@ -134,12 +134,29 @@ EXTRA STRICT REMINDERS:
 - NEVER use Math.random(), performance.now(), Date.now(), new Date(), or http:// / https:// URLs.
 - Keep total HTML under 105,000 characters.
 """
+    def sanitize_html(code: str) -> str:
+        import re as _re
+        if _re.search(r"\bMath\.random\s*\(", code):
+            rng_tag = (
+                "<script>var _dRng=(function(){var s=1337;return function(){"
+                "s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);"
+                "t=t+Math.imul(t^(t>>>7),61|t)^t;return((t^(t>>>14))>>>0)/4294967296;"
+                "};})();</script>\n"
+            )
+            idx = code.lower().find("<script")
+            code = (code[:idx] + rng_tag + code[idx:]) if idx != -1 else (rng_tag + code)
+            code = _re.sub(r"\bMath\.random\s*\(", "_dRng(", code)
+        code = _re.sub(r"\bperformance\.now\s*\(\s*\)", "0", code)
+        code = _re.sub(r"\bDate\.now\s*\(\s*\)", "0", code)
+        code = _re.sub(r"\bnew\s+Date\b(?:\s*\([^)]*\))?", "0", code)
+        return code
+
     html_path = run_dir / "video.html"
     last_err = ""
     for attempt in range(2):
         prompt_to_send = html_prompt if attempt == 0 else f"{html_prompt}\n\nPREVIOUS VALIDATION ERRORS TO FIX:\n{last_err}"
         raw_html_resp = call_gemini(client, prompt_to_send)
-        html_code = extract_html(raw_html_resp)
+        html_code = sanitize_html(extract_html(raw_html_resp))
         html_path.write_text(html_code, encoding="utf-8")
         val = subprocess.run([py, "-u", str(BASE_DIR / "validate_html.py"), str(html_path)], capture_output=True, text=True)
         if val.returncode == 0:
